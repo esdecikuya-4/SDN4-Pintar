@@ -20,8 +20,9 @@
           <div class="brand-row">
             <img src="images/fourbook_emblem_logo.svg" alt="Logo SDN 4 Putrajawa" class="brand-logo" />
             <div>
-              <span class="brand-pill">PORTAL SAKOLA DIGITAL • v1.0</span>
-              <h1>SDN 4 Pintar</h1>
+              <span class="brand-pill">PORTAL SEKOLAH • v1.0</span>
+              <h1>SDN 4 PINTAR</h1>
+              <div style="font-size:12.5px;font-weight:700;color:#FDE047;margin-top:2px;">SDN 4 PUTRAJAWA • Kec. Selaawi, Kab. Garut</div>
             </div>
           </div>
           <p class="showcase-desc">

@@ -73,15 +73,15 @@ body {
 
 .showcase-banner {
   position: relative;
-  height: 185px;
-  background: url('../images/sdn4_header_3d.png') center/cover no-repeat;
+  height: 210px;
+  background: url('../images/sdn4_school_header.jpg') center/cover no-repeat;
 }
 
 .showcase-banner::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.25));
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.90), rgba(15, 23, 42, 0.14));
 }
 
 .showcase-brand {
@@ -462,7 +462,7 @@ body {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  background: #0A2E5C url('../images/sdn4_header_3d.png') center/cover no-repeat;
+  background: #0A2E5C url('../images/sdn4_school_header.jpg') center/cover no-repeat;
   color: #fff;
   padding: 24px;
   margin-bottom: 18px;
@@ -473,7 +473,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, rgba(7, 25, 54, 0.90), rgba(11, 99, 206, 0.68));
+  background: linear-gradient(110deg, rgba(7, 25, 54, 0.80) 0%, rgba(11, 99, 206, 0.38) 65%, rgba(7, 25, 54, 0.24) 100%);
 }
 
 .hero-banner > * {

@@ -85,18 +85,18 @@ fun AuthScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(310.dp)
+                .height(290.dp)
         ) {
             DigitalSchoolHeaderBackground(
                 modifier = Modifier.fillMaxSize(),
-                dimOverlayAlpha = 0.05f
+                dimOverlayAlpha = 0.28f
             )
 
             // Smooth subtle fade at bottom into dark body background
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(90.dp)
+                    .height(80.dp)
                     .align(Alignment.BottomCenter)
                     .background(
                         Brush.verticalGradient(
@@ -114,20 +114,18 @@ fun AuthScreen(
                 .fillMaxSize()
                 .statusBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
-
             // School Emblem Logo in Modern Illuminated Frame
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.padding(bottom = 6.dp)
+                modifier = Modifier.padding(bottom = 2.dp)
             ) {
                 // Subtle glowing ring
                 Box(
                     modifier = Modifier
-                        .size(68.dp)
+                        .size(58.dp)
                         .clip(CircleShape)
                         .background(
                             Brush.radialGradient(
@@ -141,70 +139,72 @@ fun AuthScreen(
                 )
 
                 com.example.ui.components.Sdn4SchoolLogo(
-                    size = 56.dp,
+                    size = 48.dp,
                     showGlow = true
                 )
             }
 
             Text(
-                text = "SDN 4 Pintar",
+                text = "SDN 4 PINTAR",
                 color = Color.White,
-                fontSize = 28.sp,
+                fontSize = 25.sp,
+                lineHeight = 26.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = (-0.8).sp,
+                letterSpacing = 1.1.sp,
                 textAlign = TextAlign.Center
             )
 
-            // Modern glowing school pill badge
+            Text(
+                text = "Portal Sekolah",
+                color = Color(0xFFE0F2FE),
+                fontSize = 13.sp,
+                lineHeight = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 1.0.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 0.dp, bottom = 3.dp)
+            )
+
+            // School identity pill badge
             Surface(
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF0F172A).copy(alpha = 0.75f),
-                border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.7f)),
-                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
+                color = Color(0xFF0F172A).copy(alpha = 0.78f),
+                border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.75f)),
+                modifier = Modifier.padding(bottom = 2.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.5.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.School,
                         contentDescription = null,
                         tint = Color(0xFFFDE047),
-                        modifier = Modifier.size(13.dp)
+                        modifier = Modifier.size(12.dp)
                     )
                     Text(
                         text = "SDN 4 PUTRAJAWA",
                         color = Color(0xFFFDE047),
-                        fontSize = 11.5.sp,
+                        fontSize = 11.sp,
+                        lineHeight = 13.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.8.sp
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(4.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFF38BDF8))
-                    )
-                    Text(
-                        text = "PORTAL SAKOLA",
-                        color = Color(0xFF38BDF8),
-                        fontSize = 9.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.6.sp
+                        letterSpacing = 0.9.sp
                     )
                 }
             }
 
             Text(
                 text = "Kec. Selaawi, Kab. Garut",
-                color = Color(0xFFCBD5E1).copy(alpha = 0.9f),
-                fontSize = 11.5.sp,
+                color = Color(0xFFE2E8F0).copy(alpha = 0.92f),
+                fontSize = 10.5.sp,
+                lineHeight = 12.sp,
                 fontWeight = FontWeight.Medium,
+                letterSpacing = 0.3.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 12.dp)
+                    .padding(bottom = 8.dp)
             )
 
             // Auth Card Container
