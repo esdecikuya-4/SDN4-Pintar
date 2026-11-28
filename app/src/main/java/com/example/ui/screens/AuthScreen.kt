@@ -85,18 +85,18 @@ fun AuthScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(290.dp)
+                .height(385.dp)
         ) {
             DigitalSchoolHeaderBackground(
                 modifier = Modifier.fillMaxSize(),
-                dimOverlayAlpha = 0.28f
+                dimOverlayAlpha = 0.16f
             )
 
             // Smooth subtle fade at bottom into dark body background
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(80.dp)
+                    .height(76.dp)
                     .align(Alignment.BottomCenter)
                     .background(
                         Brush.verticalGradient(
@@ -114,7 +114,7 @@ fun AuthScreen(
                 .fillMaxSize()
                 .statusBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 12.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // School Emblem Logo in Modern Illuminated Frame
@@ -125,7 +125,7 @@ fun AuthScreen(
                 // Subtle glowing ring
                 Box(
                     modifier = Modifier
-                        .size(58.dp)
+                        .size(54.dp)
                         .clip(CircleShape)
                         .background(
                             Brush.radialGradient(
@@ -139,7 +139,7 @@ fun AuthScreen(
                 )
 
                 com.example.ui.components.Sdn4SchoolLogo(
-                    size = 48.dp,
+                    size = 44.dp,
                     showGlow = true
                 )
             }
@@ -147,8 +147,8 @@ fun AuthScreen(
             Text(
                 text = "SDN 4 PINTAR",
                 color = Color.White,
-                fontSize = 25.sp,
-                lineHeight = 26.sp,
+                fontSize = 24.sp,
+                lineHeight = 25.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.1.sp,
                 textAlign = TextAlign.Center
@@ -157,8 +157,8 @@ fun AuthScreen(
             Text(
                 text = "Portal Sekolah",
                 color = Color(0xFFE0F2FE),
-                fontSize = 13.sp,
-                lineHeight = 15.sp,
+                fontSize = 12.5.sp,
+                lineHeight = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.0.sp,
                 textAlign = TextAlign.Center,
@@ -175,7 +175,7 @@ fun AuthScreen(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.5.dp)
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.School,
@@ -186,8 +186,8 @@ fun AuthScreen(
                     Text(
                         text = "SDN 4 PUTRAJAWA",
                         color = Color(0xFFFDE047),
-                        fontSize = 11.sp,
-                        lineHeight = 13.sp,
+                        fontSize = 10.5.sp,
+                        lineHeight = 12.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 0.9.sp
                     )
@@ -196,16 +196,17 @@ fun AuthScreen(
 
             Text(
                 text = "Kec. Selaawi, Kab. Garut",
-                color = Color(0xFFE2E8F0).copy(alpha = 0.92f),
+                color = Color(0xFFE2E8F0).copy(alpha = 0.95f),
                 fontSize = 10.5.sp,
                 lineHeight = 12.sp,
                 fontWeight = FontWeight.Medium,
                 letterSpacing = 0.3.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp)
+                modifier = Modifier.fillMaxWidth()
             )
+
+            // Space below header text so school building (3 classrooms, doors, windows, pillars) remains clearly visible
+            Spacer(modifier = Modifier.height(104.dp))
 
             // Auth Card Container
             ElevatedCard(
