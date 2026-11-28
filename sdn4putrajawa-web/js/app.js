@@ -56,7 +56,8 @@ const state = {
   attendanceTab: 'kehadiran', // 'kehadiran' | 'penghubung'
   attendanceDate: getTodayDate(),
   completedMaterialIds: loadCompletedMaterialIds(),
-  quizDraftAnswers: {}
+  quizDraftAnswers: {},
+  appVersion: null
 };
 
 function getTodayDate() {
@@ -218,13 +219,14 @@ function updateSidebarProfile() {
 }
 
 async function syncAllData() {
-  const [authRes, annRes, matRes, quizRes, attRes, habitRes] = await Promise.all([
+  const [authRes, annRes, matRes, quizRes, attRes, habitRes, verRes] = await Promise.all([
     apiFetch('api/auth.php?action=get_current'),
     apiFetch('api/announcements.php?action=list'),
     apiFetch('api/materials.php?action=list'),
     apiFetch('api/quizzes.php?action=get_quizzes'),
     apiFetch(`api/attendance.php?action=list&date=${encodeURIComponent(state.attendanceDate)}`),
-    apiFetch('api/habits.php?action=list')
+    apiFetch('api/habits.php?action=list'),
+    apiFetch('api/version.php').catch(() => ({}))
   ]);
   if (authRes.data?.all_users) state.allUsers = authRes.data.all_users;
   if (authRes.data?.user) {
@@ -236,6 +238,7 @@ async function syncAllData() {
   state.quizzes = quizRes.data?.quizzes || [];
   state.attendanceRecords = attRes.data?.records || [];
   state.habits = habitRes.data?.habits || [];
+  if (verRes && verRes.data) state.appVersion = verRes.data;
 
   updateNavBadges();
   renderCurrentTab();
@@ -649,11 +652,11 @@ function renderProfilTab() {
     </section>
 
     <section class="section-card">
-      <div class="section-header"><h2>📱 Aplikasi Android SDN 4 Pintar</h2></div>
+      <div class="section-header"><h2>📱 Aplikasi Android SDN 4 Pintar (v${esc(state.appVersion?.versionName || '1.0')})</h2></div>
       <p style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">
         Gunakan aplikasi Android resmi SDN 4 Pintar yang terhubung langsung dengan portal <strong>sdn4putrajawa.my.id</strong>.
       </p>
-      <a class="btn btn-soft btn-sm" href="sdn4pintar.apk" style="text-decoration:none;">Unduh APK SDN 4 Pintar v1.0</a>
+      <a class="btn btn-soft btn-sm" href="${esc(state.appVersion?.apkUrl || 'sdn4pintar.apk')}" style="text-decoration:none;">Unduh APK SDN 4 Pintar v${esc(state.appVersion?.versionName || '1.0')}</a>
     </section>
   `;
 }

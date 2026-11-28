@@ -22,13 +22,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -144,69 +147,80 @@ fun AuthScreen(
                 )
             }
 
+            val headerTextShadow = Shadow(
+                color = Color.Black.copy(alpha = 0.65f),
+                offset = Offset(0f, 2f),
+                blurRadius = 6f
+            )
+
             Text(
                 text = "SDN 4 PINTAR",
                 color = Color.White,
-                fontSize = 24.sp,
+                fontSize = 23.sp,
                 lineHeight = 25.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 1.1.sp,
-                textAlign = TextAlign.Center
+                letterSpacing = 1.4.sp,
+                textAlign = TextAlign.Center,
+                style = TextStyle(shadow = headerTextShadow)
             )
 
             Text(
                 text = "Portal Sekolah",
                 color = Color(0xFFE0F2FE),
-                fontSize = 12.5.sp,
-                lineHeight = 14.sp,
+                fontSize = 14.sp,
+                lineHeight = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = 1.0.sp,
+                letterSpacing = 1.5.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 0.dp, bottom = 3.dp)
+                style = TextStyle(shadow = headerTextShadow),
+                modifier = Modifier.padding(top = 1.dp, bottom = 5.dp)
             )
 
             // School identity pill badge
             Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF0F172A).copy(alpha = 0.78f),
-                border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.75f)),
-                modifier = Modifier.padding(bottom = 2.dp)
+                shape = RoundedCornerShape(24.dp),
+                color = Color(0xFF0F172A).copy(alpha = 0.82f),
+                border = BorderStroke(1.2.dp, Color(0xFFF59E0B).copy(alpha = 0.85f)),
+                modifier = Modifier.padding(bottom = 4.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
+                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.School,
                         contentDescription = null,
                         tint = Color(0xFFFDE047),
-                        modifier = Modifier.size(12.dp)
+                        modifier = Modifier.size(17.dp)
                     )
                     Text(
                         text = "SDN 4 PUTRAJAWA",
                         color = Color(0xFFFDE047),
-                        fontSize = 10.5.sp,
-                        lineHeight = 12.sp,
+                        fontSize = 18.5.sp,
+                        lineHeight = 21.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.9.sp
+                        letterSpacing = 1.1.sp,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
 
             Text(
                 text = "Kec. Selaawi, Kab. Garut",
-                color = Color(0xFFE2E8F0).copy(alpha = 0.95f),
-                fontSize = 10.5.sp,
-                lineHeight = 12.sp,
-                fontWeight = FontWeight.Medium,
-                letterSpacing = 0.3.sp,
+                color = Color(0xFFF1F5F9),
+                fontSize = 12.5.sp,
+                lineHeight = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.8.sp,
                 textAlign = TextAlign.Center,
+                style = TextStyle(shadow = headerTextShadow),
                 modifier = Modifier.fillMaxWidth()
             )
 
             // Space below header text so school building (3 classrooms, doors, windows, pillars) remains clearly visible
-            Spacer(modifier = Modifier.height(104.dp))
+            Spacer(modifier = Modifier.height(82.dp))
 
             // Auth Card Container
             ElevatedCard(
@@ -495,7 +509,7 @@ fun AuthScreen(
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
-                                        text = "SDN 4 PUTRAJAWA • Garut, Indonesia",
+                                        text = "SDN 4 PUTRAJAWA • Garut • v${com.example.BuildConfig.VERSION_NAME}",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.primary
@@ -919,7 +933,7 @@ fun AuthScreen(
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
-                                        text = "SDN 4 PUTRAJAWA • Garut, Indonesia",
+                                        text = "SDN 4 PUTRAJAWA • Garut • v${com.example.BuildConfig.VERSION_NAME}",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.primary

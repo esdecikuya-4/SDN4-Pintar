@@ -135,7 +135,7 @@ fun SchoolHomeScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "SDN 4 PINTAR",
+                                    text = "SDN 4 PINTAR • v${com.example.BuildConfig.VERSION_NAME}",
                                     color = Color(0xFFFDE047),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,

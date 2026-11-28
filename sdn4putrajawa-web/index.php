@@ -1,3 +1,8 @@
+<?php
+$verJson = @file_get_contents(__DIR__ . '/data/app_version.json');
+$verData = json_decode($verJson ?: '', true);
+$appVer = htmlspecialchars($verData['versionName'] ?? '1.0', ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,7 +25,7 @@
           <div class="brand-row">
             <img src="images/fourbook_emblem_logo.svg" alt="Logo SDN 4 Putrajawa" class="brand-logo" />
             <div>
-              <span class="brand-pill">PORTAL SEKOLAH • v1.0</span>
+              <span class="brand-pill">PORTAL SEKOLAH • v<?= $appVer ?></span>
               <h1>SDN 4 PINTAR</h1>
               <div style="font-size:12.5px;font-weight:700;color:#FDE047;margin-top:2px;">SDN 4 PUTRAJAWA • Kec. Selaawi, Kab. Garut</div>
             </div>
@@ -109,7 +114,7 @@
         </form>
 
         <div class="creator-note">
-          <strong>SDN 4 Putrajawa</strong> • Portal Web Resmi <code>sdn4putrajawa.my.id</code><br />
+          <strong>SDN 4 Putrajawa</strong> • Portal Web Resmi <code>sdn4putrajawa.my.id</code> • <strong>v<?= $appVer ?></strong><br />
           Created by Teten Kurniawan, S.Pd.
         </div>
       </section>
@@ -140,7 +145,7 @@
           <img src="images/fourbook_emblem_logo.svg" alt="Logo SDN 4" />
           <div>
             <h2>SDN 4 Pintar</h2>
-            <span>sdn4putrajawa.my.id</span>
+            <span>sdn4putrajawa.my.id • v<?= $appVer ?></span>
           </div>
         </div>
 
