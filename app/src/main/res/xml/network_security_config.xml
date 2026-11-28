@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">sdn4putrajawa.my.id</domain>
+        <domain includeSubdomains="true">balallica.my.id</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_yr" />
+            <certificates src="@raw/letsencrypt_yr1" />
+            <certificates src="@raw/letsencrypt_yr2" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

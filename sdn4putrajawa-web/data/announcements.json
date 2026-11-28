@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Jadwal Pembelajaran & Kuis Harian Aktif",
+    "content": "Kepada seluruh siswa kelas 1 sampai kelas 6 SDN 4 Putrajawa, silakan pelajari modul pada menu Belajar dan kerjakan kuis latihan pada menu Tugas secara tepat waktu.",
+    "category": "PENTING",
+    "targetGrade": "Semua Kelas",
+    "authorName": "Teten Kurniawan, S.Pd.",
+    "authorRole": "Wali Kelas / Guru",
+    "isPinned": true,
+    "createdAt": 1764200000000
+  },
+  {
+    "id": 2,
+    "title": "Kegiatan Literasi Pagi & Buku Penghubung",
+    "content": "Orang tua dan siswa diharapkan mengisi daftar pembiasaan baik harian di menu Absensi > Buku Penghubung setiap selesai belajar di rumah.",
+    "category": "KEGIATAN",
+    "targetGrade": "Semua Kelas",
+    "authorName": "Teten Kurniawan, S.Pd.",
+    "authorRole": "Wali Kelas / Guru",
+    "isPinned": false,
+    "createdAt": 1764113600000
+  },
+  {
+    "id": 3,
+    "title": "Persiapan Evaluasi Tengah Semester",
+    "content": "Ulangi materi IPAS, Matematika, Bahasa Indonesia, dan Bahasa Sunda. Nilai rata-rata kuis membantu mendapatkan Lencana Prestasi di Profil.",
+    "category": "UJIAN",
+    "targetGrade": "Kelas 4",
+    "authorName": "Teten Kurniawan, S.Pd.",
+    "authorRole": "Wali Kelas / Guru",
+    "isPinned": false,
+    "createdAt": 1764027200000
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "studentId": 2,
+    "studentName": "Dimas Aditya Pratama",
+    "gradeLevel": "Kelas 4",
+    "date": "2026-11-27",
+    "readBook15Min": true,
+    "prayersOrWorship": true,
+    "homeworkDone": true,
+    "helpedParents": true,
+    "parentOrTeacherNote": "Sudah membaca modul fotosintesis dan merapikan buku pelajaran untuk besok.",
+    "updatedAt": 1764200000000
+  }
+]

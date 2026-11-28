@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "qqq",
+    "fullName": "Teten Kurniawan, S.Pd.",
+    "role": "WALI_KELAS",
+    "studentNumber": "Guru",
+    "avatarColor": "0xFF0B63CE",
+    "avatarIcon": "teacher",
+    "bio": "Guru SDN 4 Putrajawa. Mari wujudkan generasi cerdas, berkarakter, dan berprestasi!",
+    "customPhotoUri": ""
+  },
+  {
+    "id": 2,
+    "username": "dimas",
+    "password": "123",
+    "fullName": "Dimas Aditya Pratama",
+    "role": "MURID",
+    "studentNumber": "Kelas 4",
+    "avatarColor": "0xFF0B63CE",
+    "avatarIcon": "messi_kid",
+    "bio": "Siswa Kelas 4 SDN 4 Putrajawa. Semangat belajar matematika dan sains!",
+    "customPhotoUri": ""
+  },
+  {
+    "id": 3,
+    "username": "siti",
+    "password": "123",
+    "fullName": "Siti Nurhaliza",
+    "role": "MURID",
+    "studentNumber": "Kelas 4",
+    "avatarColor": "0xFFEC4899",
+    "avatarIcon": "messi_kid",
+    "bio": "Siswa Kelas 4 SDN 4 Putrajawa. Gemar membaca buku cerita dan seni budaya.",
+    "customPhotoUri": ""
+  },
+  {
+    "id": 4,
+    "username": "rizky",
+    "password": "123",
+    "fullName": "Rizky Alfaridzi",
+    "role": "MURID",
+    "studentNumber": "Kelas 5",
+    "avatarColor": "0xFF059669",
+    "avatarIcon": "messi_kid",
+    "bio": "Siswa Kelas 5 SDN 4 Putrajawa. Aktif di Pramuka dan olahraga sekolah.",
+    "customPhotoUri": ""
+  },
+  {
+    "id": 5,
+    "username": "aurel",
+    "password": "123",
+    "fullName": "Aurelia Putri",
+    "role": "MURID",
+    "studentNumber": "Kelas 3",
+    "avatarColor": "0xFFD97706",
+    "avatarIcon": "messi_kid",
+    "bio": "Siswa Kelas 3 SDN 4 Putrajawa. Rajin membaca dan menulis puisi.",
+    "customPhotoUri": ""
+  }
+]

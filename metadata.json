@@ -1,0 +1,6 @@
+{
+  "name": "SDN 4 Pintar",
+  "description": "SDN 4 Pintar - Portal Sekolah & Pembelajaran Resmi SDN 4 Putrajawa (sdn4putrajawa.my.id) dengan jadwal pelajaran, pengumuman sekolah, materi belajar per mapel, kuis ulangan harian, absensi, dan buku penghubung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
