@@ -8,6 +8,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -33,12 +35,15 @@ import com.example.ui.theme.*
 import com.example.ui.viewmodel.GalleryViewModel
 import com.example.ui.viewmodel.MainTab
 import com.example.util.AppUpdateManager
+import com.example.util.configureAppCheck
 
 class MainActivity : ComponentActivity() {
     private val viewModel: GalleryViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Configure Firebase App Check with launch intent before any Compose UI, ViewModel, or Firebase operations
+        configureAppCheck(this, intent)
         Coil.setImageLoader {
             ImageLoader.Builder(applicationContext)
                 .okHttpClient { FourbookApiClient.okHttpClient }
@@ -79,6 +84,7 @@ fun GalleryApp(
     val activeQuizToTake by viewModel.activeQuizToTake.collectAsState()
     val showAdminQuizManager by viewModel.showAdminQuizManager.collectAsState()
     val showAdminJournalManager by viewModel.showAdminJournalManager.collectAsState()
+    val showMusicStudio by viewModel.showMusicStudio.collectAsState()
 
     val allQuizzes by viewModel.allQuizzes.collectAsState()
     val allSubmissions by viewModel.allSubmissions.collectAsState()
@@ -93,13 +99,15 @@ fun GalleryApp(
     }
 
     BackHandler(
-        enabled = showAdminQuizManager ||
+        enabled = showMusicStudio ||
+            showAdminQuizManager ||
             showAdminJournalManager ||
             showCreateAnnouncementSheet ||
             showCreateMaterialSheet ||
             activeTab != MainTab.BERANDA
     ) {
         when {
+            showMusicStudio -> viewModel.setShowMusicStudio(false)
             showCreateAnnouncementSheet -> viewModel.setShowCreateAnnouncementSheet(false)
             showCreateMaterialSheet -> viewModel.setShowCreateMaterialSheet(false)
             showAdminQuizManager -> viewModel.setShowAdminQuizManager(false)
@@ -405,6 +413,25 @@ fun GalleryApp(
                 viewModel = viewModel,
                 onDismiss = { viewModel.setActiveQuizToTake(null) }
             )
+        }
+
+        if (showMusicStudio) {
+            val blockerInteraction = remember { MutableInteractionSource() }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(FbCanvasBg)
+                    .clickable(
+                        interactionSource = blockerInteraction,
+                        indication = null,
+                        onClick = {}
+                    )
+            ) {
+                MusicGeneratorScreen(
+                    onBack = { viewModel.setShowMusicStudio(false) },
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
 
         AppUpdateHost()

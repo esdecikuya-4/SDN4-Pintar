@@ -488,12 +488,19 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
     private val _showAdminJournalManager = MutableStateFlow(false)
     val showAdminJournalManager: StateFlow<Boolean> = _showAdminJournalManager.asStateFlow()
 
+    private val _showMusicStudio = MutableStateFlow(false)
+    val showMusicStudio: StateFlow<Boolean> = _showMusicStudio.asStateFlow()
+
     fun setShowAdminQuizManager(show: Boolean) {
         _showAdminQuizManager.value = show
     }
 
     fun setShowAdminJournalManager(show: Boolean) {
         _showAdminJournalManager.value = show
+    }
+
+    fun setShowMusicStudio(show: Boolean) {
+        _showMusicStudio.value = show
     }
 
     // School Portal v1.0 Creation Sheets

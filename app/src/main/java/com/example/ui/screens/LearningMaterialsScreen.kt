@@ -184,6 +184,60 @@ fun LearningMaterialsScreen(
                 }
             }
 
+            // Studio Musik AI Shortcut (Seni & Budaya)
+            item {
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F3FF)),
+                    border = BorderStroke(1.dp, CatArtColor.copy(alpha = 0.3f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { viewModel.setShowMusicStudio(true) }
+                        .testTag("btn_belajar_music_studio")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = CatArtColor,
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.MusicNote,
+                                    contentDescription = "Buat Musik AI",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Buat Musik & Lagu Edukasi (AI)",
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = FbTextPrimary
+                            )
+                            Text(
+                                text = "Seni Budaya & Lagu Kelas dengan Lyria 3",
+                                fontSize = 11.5.sp,
+                                color = FbTextSecondary
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.Default.ChevronRight,
+                            contentDescription = "Buka Studio Musik",
+                            tint = CatArtColor
+                        )
+                    }
+                }
+            }
+
             // Search Bar
             item {
                 OutlinedTextField(

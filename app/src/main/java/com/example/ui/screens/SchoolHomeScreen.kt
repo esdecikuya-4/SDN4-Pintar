@@ -350,6 +350,67 @@ fun SchoolHomeScreen(
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // 3b. Studio Musik AI (Lyria 3) Banner
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .clickable { viewModel.setShowMusicStudio(true) }
+                    .testTag("card_open_music_studio"),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = FbCardSurface),
+                border = BorderStroke(1.dp, CatArtColor.copy(alpha = 0.25f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Color(0xFFF3E8FF), Color(0xFFEEF2FF))
+                            )
+                        )
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = CatArtColor,
+                        modifier = Modifier.size(46.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Default.MusicNote,
+                                contentDescription = "Studio Musik AI",
+                                tint = Color.White,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Studio Musik AI (Lyria 3)",
+                            fontSize = 14.5.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = FbTextPrimary
+                        )
+                        Text(
+                            text = "Buat klip musik 30 detik atau lagu sekolah lengkap dari teks.",
+                            fontSize = 12.sp,
+                            color = FbTextSecondary
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = "Buka Studio Musik AI",
+                        tint = CatArtColor
+                    )
+                }
+            }
         }
 
         // 4. Jadwal Pelajaran Hari Ini
