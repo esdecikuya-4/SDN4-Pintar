@@ -12,7 +12,7 @@ $appVer = htmlspecialchars($verData['versionName'] ?? '1.0', ENT_QUOTES, 'UTF-8'
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=<?= urlencode($appVer) ?>" />
 </head>
 <body>
 
@@ -189,6 +189,6 @@ $appVer = htmlspecialchars($verData['versionName'] ?? '1.0', ENT_QUOTES, 'UTF-8'
     <div id="modal-box" class="modal-box"></div>
   </div>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=<?= urlencode($appVer) ?>"></script>
 </body>
 </html>
