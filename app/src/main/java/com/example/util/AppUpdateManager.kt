@@ -185,7 +185,7 @@ object AppUpdateManager {
                 val currentCode = getCurrentVersionCode(context)
                 if (downloadedCode != null && downloadedCode <= currentCode) {
                     _updateState.value = UpdateState.Error(
-                        "File APK di server masih versi lama (versionCode $downloadedCode, sedangkan aplikasi sudah versi $currentCode). Silakan upload file sdn4pintar.apk terbaru ke hosting sdn4putrajawa.my.id."
+                        "File APK di rilis terbaru masih versi lama (versionCode $downloadedCode, sedangkan aplikasi sudah versi $currentCode). Pastikan GitHub Release terbaru sudah selesai mem-build sdn4pintar.apk."
                     )
                     return@launch
                 }

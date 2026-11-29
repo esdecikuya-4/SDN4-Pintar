@@ -177,7 +177,7 @@ data class RemoteApiResponse(
 data class RemoteAppVersionInfo(
     val versionCode: Int = 1,
     val versionName: String = "1.0",
-    val apkUrl: String = "https://sdn4putrajawa.my.id/sdn4pintar.apk",
+    val apkUrl: String = "https://github.com/esdecikuya-4/SDN4-Pintar/releases/latest/download/sdn4pintar.apk",
     val apkSizeMb: String = "25 MB",
     val releaseNotes: String = "",
     val releaseDate: String = "",

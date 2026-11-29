@@ -656,7 +656,7 @@ function renderProfilTab() {
       <p style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">
         Gunakan aplikasi Android resmi SDN 4 Pintar yang terhubung langsung dengan portal <strong>sdn4putrajawa.my.id</strong>.
       </p>
-      <a class="btn btn-soft btn-sm" href="${esc(state.appVersion?.apkUrl || 'sdn4pintar.apk')}" style="text-decoration:none;">Unduh APK SDN 4 Pintar v${esc(state.appVersion?.versionName || '1.0')}</a>
+      <a class="btn btn-soft btn-sm" href="${esc(state.appVersion?.apkUrl || 'https://github.com/esdecikuya-4/SDN4-Pintar/releases/latest/download/sdn4pintar.apk')}" target="_blank" rel="noopener" style="text-decoration:none;">Unduh APK SDN 4 Pintar v${esc(state.appVersion?.versionName || '1.0')}</a>
     </section>
   `;
 }

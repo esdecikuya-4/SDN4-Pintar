@@ -6,7 +6,7 @@ if (empty($versionData)) {
     $versionData = [
         'versionCode' => 7,
         'versionName' => '1.0',
-        'apkUrl' => 'https://sdn4putrajawa.my.id/sdn4pintar.apk',
+        'apkUrl' => 'https://github.com/esdecikuya-4/SDN4-Pintar/releases/latest/download/sdn4pintar.apk',
         'apkSizeMb' => '25 MB',
         'releaseNotes' => 'SDN 4 Pintar v1.0 - Portal Sekolah & Pembelajaran Resmi SDN 4 Putrajawa.',
         'releaseDate' => '2026-11-27',
