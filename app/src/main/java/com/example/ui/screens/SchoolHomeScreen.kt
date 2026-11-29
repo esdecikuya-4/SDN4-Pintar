@@ -30,6 +30,7 @@ import com.example.ui.components.DigitalSchoolHeaderBackground
 import com.example.ui.components.MemberAvatar
 import com.example.ui.components.Sdn4SchoolLogo
 import com.example.ui.theme.*
+import com.example.ui.viewmodel.AiStudioMode
 import com.example.ui.viewmodel.GalleryViewModel
 import com.example.ui.viewmodel.MainTab
 import java.text.SimpleDateFormat
@@ -350,65 +351,118 @@ fun SchoolHomeScreen(
                     )
                 }
             }
+        }
 
+        // 3b. Asisten Pintar AI & Pembuat Lirik Lagu (Gemini 3.8 Flash)
+        item {
             Spacer(modifier = Modifier.height(10.dp))
-
-            // 3b. Studio Musik AI (Lyria 3) Banner
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .clickable { viewModel.setShowMusicStudio(true) }
-                    .testTag("card_open_music_studio"),
+                    .testTag("card_ai_assistant_home"),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = FbCardSurface),
-                border = BorderStroke(1.dp, CatArtColor.copy(alpha = 0.25f)),
+                border = BorderStroke(1.dp, SchoolIndigo.copy(alpha = 0.28f)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
                             Brush.horizontalGradient(
-                                listOf(Color(0xFFF3E8FF), Color(0xFFEEF2FF))
+                                listOf(Color(0xFFEEF2FF), Color(0xFFF5F3FF))
                             )
                         )
                         .padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = CatArtColor,
-                        modifier = Modifier.size(46.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.MusicNote,
-                                contentDescription = "Studio Musik AI",
-                                tint = Color.White,
-                                modifier = Modifier.size(24.dp)
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = SchoolIndigo,
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = "Asisten Pintar AI",
+                                    fontSize = 14.5.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = FbTextPrimary
+                                )
+                                Surface(
+                                    shape = RoundedCornerShape(6.dp),
+                                    color = SchoolIndigo.copy(alpha = 0.14f)
+                                ) {
+                                    Text(
+                                        text = "Gemini 3.8 Flash",
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = SchoolIndigo,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
+                            Text(
+                                text = "Tanya PR, rangkum pelajaran, atau buat lirik lagu sekolah.",
+                                fontSize = 12.sp,
+                                color = FbTextSecondary
                             )
                         }
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Studio Musik AI (Lyria 3)",
-                            fontSize = 14.5.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = FbTextPrimary
-                        )
-                        Text(
-                            text = "Buat klip musik 30 detik atau lagu sekolah lengkap dari teks.",
-                            fontSize = 12.sp,
-                            color = FbTextSecondary
-                        )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilledTonalButton(
+                            onClick = { viewModel.openAiAssistant(AiStudioMode.STUDY_ASSISTANT) },
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = SchoolIndigo,
+                                contentColor = Color.White
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(42.dp)
+                                .testTag("btn_open_study_ai_home")
+                        ) {
+                            Icon(Icons.Default.School, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Asisten Belajar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+
+                        OutlinedButton(
+                            onClick = { viewModel.openAiAssistant(AiStudioMode.LYRIC_GENERATOR) },
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, SchoolIndigo.copy(alpha = 0.45f)),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(42.dp)
+                                .testTag("btn_open_lyric_ai_home")
+                        ) {
+                            Icon(Icons.Default.MusicNote, contentDescription = null, tint = SchoolIndigo, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Lirik Sekolah", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = SchoolIndigo)
+                        }
                     }
-                    Icon(
-                        imageVector = Icons.Default.ChevronRight,
-                        contentDescription = "Buka Studio Musik AI",
-                        tint = CatArtColor
-                    )
                 }
             }
         }

@@ -8,8 +8,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -42,7 +40,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Configure Firebase App Check with launch intent before any Compose UI, ViewModel, or Firebase operations
+        // Configure App Check with launch intent before UI, ViewModels, or Firebase operations
         configureAppCheck(this, intent)
         Coil.setImageLoader {
             ImageLoader.Builder(applicationContext)
@@ -84,7 +82,8 @@ fun GalleryApp(
     val activeQuizToTake by viewModel.activeQuizToTake.collectAsState()
     val showAdminQuizManager by viewModel.showAdminQuizManager.collectAsState()
     val showAdminJournalManager by viewModel.showAdminJournalManager.collectAsState()
-    val showMusicStudio by viewModel.showMusicStudio.collectAsState()
+    val showAiAssistant by viewModel.showAiAssistant.collectAsState()
+    val aiAssistantInitialMode by viewModel.aiAssistantInitialMode.collectAsState()
 
     val allQuizzes by viewModel.allQuizzes.collectAsState()
     val allSubmissions by viewModel.allSubmissions.collectAsState()
@@ -99,7 +98,7 @@ fun GalleryApp(
     }
 
     BackHandler(
-        enabled = showMusicStudio ||
+        enabled = showAiAssistant ||
             showAdminQuizManager ||
             showAdminJournalManager ||
             showCreateAnnouncementSheet ||
@@ -107,7 +106,7 @@ fun GalleryApp(
             activeTab != MainTab.BERANDA
     ) {
         when {
-            showMusicStudio -> viewModel.setShowMusicStudio(false)
+            showAiAssistant -> viewModel.closeAiAssistant()
             showCreateAnnouncementSheet -> viewModel.setShowCreateAnnouncementSheet(false)
             showCreateMaterialSheet -> viewModel.setShowCreateMaterialSheet(false)
             showAdminQuizManager -> viewModel.setShowAdminQuizManager(false)
@@ -415,21 +414,25 @@ fun GalleryApp(
             )
         }
 
-        if (showMusicStudio) {
-            val blockerInteraction = remember { MutableInteractionSource() }
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(FbCanvasBg)
-                    .clickable(
-                        interactionSource = blockerInteraction,
-                        indication = null,
-                        onClick = {}
-                    )
+        if (showAiAssistant) {
+            val user = currentUser
+            val roleLabel = if (user?.role == com.example.data.model.UserRole.WALI_KELAS.name) {
+                "Guru / Wali Kelas"
+            } else {
+                user?.studentNumber?.ifBlank { "Siswa SDN 4" } ?: "Siswa"
+            }
+            Dialog(
+                onDismissRequest = { viewModel.closeAiAssistant() },
+                properties = DialogProperties(
+                    usePlatformDefaultWidth = false,
+                    decorFitsSystemWindows = false
+                )
             ) {
-                MusicGeneratorScreen(
-                    onBack = { viewModel.setShowMusicStudio(false) },
-                    modifier = Modifier.fillMaxSize()
+                AiAssistantScreen(
+                    userDisplayName = user?.fullName ?: "Warga SDN 4",
+                    userRoleLabel = roleLabel,
+                    initialMode = aiAssistantInitialMode,
+                    onClose = { viewModel.closeAiAssistant() }
                 )
             }
         }

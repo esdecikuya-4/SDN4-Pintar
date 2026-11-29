@@ -32,6 +32,7 @@ import com.example.data.model.SchoolSubject
 import com.example.data.model.UserRole
 import com.example.ui.components.YouTubePlayerCard
 import com.example.ui.theme.*
+import com.example.ui.viewmodel.AiStudioMode
 import com.example.ui.viewmodel.GalleryViewModel
 import com.example.util.YouTubeHelper
 
@@ -184,55 +185,55 @@ fun LearningMaterialsScreen(
                 }
             }
 
-            // Studio Musik AI Shortcut (Seni & Budaya)
+            // Quick AI Assistant Banner
             item {
                 Card(
+                    onClick = { viewModel.openAiAssistant(AiStudioMode.STUDY_ASSISTANT) },
                     shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F3FF)),
-                    border = BorderStroke(1.dp, CatArtColor.copy(alpha = 0.3f)),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFEEF2FF)),
+                    border = BorderStroke(1.dp, SchoolIndigo.copy(alpha = 0.3f)),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { viewModel.setShowMusicStudio(true) }
-                        .testTag("btn_belajar_music_studio")
+                        .testTag("card_ai_assistant_materials")
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .padding(14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
                             shape = RoundedCornerShape(10.dp),
-                            color = CatArtColor,
+                            color = SchoolIndigo,
                             modifier = Modifier.size(40.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Default.MusicNote,
-                                    contentDescription = "Buat Musik AI",
+                                    imageVector = Icons.Default.AutoAwesome,
+                                    contentDescription = null,
                                     tint = Color.White,
-                                    modifier = Modifier.size(22.dp)
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Buat Musik & Lagu Edukasi (AI)",
-                                fontSize = 13.5.sp,
+                                text = "Asisten Belajar & Lirik AI",
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = FbTextPrimary
                             )
                             Text(
-                                text = "Seni Budaya & Lagu Kelas dengan Lyria 3",
+                                text = "Tanya penjelasan materi atau buat lagu edukasi dengan Gemini 3.8 Flash",
                                 fontSize = 11.5.sp,
                                 color = FbTextSecondary
                             )
                         }
                         Icon(
                             imageVector = Icons.Default.ChevronRight,
-                            contentDescription = "Buka Studio Musik",
-                            tint = CatArtColor
+                            contentDescription = "Buka Asisten AI",
+                            tint = SchoolIndigo
                         )
                     }
                 }

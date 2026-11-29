@@ -488,19 +488,12 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
     private val _showAdminJournalManager = MutableStateFlow(false)
     val showAdminJournalManager: StateFlow<Boolean> = _showAdminJournalManager.asStateFlow()
 
-    private val _showMusicStudio = MutableStateFlow(false)
-    val showMusicStudio: StateFlow<Boolean> = _showMusicStudio.asStateFlow()
-
     fun setShowAdminQuizManager(show: Boolean) {
         _showAdminQuizManager.value = show
     }
 
     fun setShowAdminJournalManager(show: Boolean) {
         _showAdminJournalManager.value = show
-    }
-
-    fun setShowMusicStudio(show: Boolean) {
-        _showMusicStudio.value = show
     }
 
     // School Portal v1.0 Creation Sheets
@@ -516,6 +509,21 @@ class GalleryViewModel(application: Application) : AndroidViewModel(application)
 
     fun setShowCreateMaterialSheet(show: Boolean) {
         _showCreateMaterialSheet.value = show
+    }
+
+    private val _showAiAssistant = MutableStateFlow(false)
+    val showAiAssistant: StateFlow<Boolean> = _showAiAssistant.asStateFlow()
+
+    private val _aiAssistantInitialMode = MutableStateFlow(AiStudioMode.STUDY_ASSISTANT)
+    val aiAssistantInitialMode: StateFlow<AiStudioMode> = _aiAssistantInitialMode.asStateFlow()
+
+    fun openAiAssistant(mode: AiStudioMode = AiStudioMode.STUDY_ASSISTANT) {
+        _aiAssistantInitialMode.value = mode
+        _showAiAssistant.value = true
+    }
+
+    fun closeAiAssistant() {
+        _showAiAssistant.value = false
     }
 
     fun addAnnouncement(
